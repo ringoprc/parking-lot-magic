@@ -43,3 +43,25 @@
 .camera-tests-footnote { margin-top: 24px; }
 .camera-tests-error { background: #fff1e8; color: #955624; border: 1px solid #edd6c5; padding: 14px 18px; margin-bottom: 20px; border-radius: 9px; }
 @media (max-width: 760px) { .camera-tests-page { padding: 22px 14px 44px; } .camera-tests-grid { grid-template-columns: 1fr; } .camera-tests-header { align-items: flex-start; flex-direction: column; gap: 12px; } .camera-tests-header h1 { font-size: 27px; } .camera-tests-toolbar > div { flex-wrap: wrap; } }
+.camera-control { padding: 20px; border-top: 1px solid #dce5df; }
+.camera-control h3 { margin: 0 0 14px; font-size: 17px; }
+.camera-control p { font-size: 12px; line-height: 1.7; color: #687d70; }
+.camera-control-status { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; }
+.camera-control-status span { color: #687d70; }
+.camera-control button { border: 1px solid #b8cfc0; border-radius: 8px; background: #edf5ef; color: #294b38; padding: 10px 12px; font-size: 13px; cursor: pointer; }
+.camera-control button:disabled, .camera-control fieldset:disabled button { opacity: .45; cursor: not-allowed; }
+.camera-control button:focus-visible { outline: 3px solid #6eaa83; outline-offset: 2px; }
+.camera-control-modes, .camera-control-magnitude { display: flex; gap: 10px; }
+.camera-control-modes button, .camera-control-magnitude button { flex: 1; }
+.camera-control fieldset { border: 0; padding: 0; margin: 20px 0 0; min-width: 0; }
+.camera-control legend { font-size: 12px; margin-bottom: 8px; }
+.camera-control button[aria-pressed="true"] { background: #315f47; color: white; }
+.camera-control-arrows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 300px; margin: 20px auto; }
+.camera-control-arrows .up { grid-column: 2; }
+.camera-control-arrows .left { grid-column: 1; grid-row: 2; }
+.camera-control-arrows span { grid-column: 2; grid-row: 2; text-align: center; align-self: center; color: #8b9e92; }
+.camera-control-arrows .right { grid-column: 3; grid-row: 2; }
+.camera-control-arrows .down { grid-column: 2; grid-row: 3; }
+.camera-control-capture { width: 100%; }
+.camera-control .camera-control-warning { color: #925a20; background: #fff3df; border-radius: 7px; padding: 10px; }
+.camera-control-operation { margin-top: 14px; font-size: 12px; padding: 12px; background: #f1f5f2; border-radius: 7px; line-height: 1.8; }

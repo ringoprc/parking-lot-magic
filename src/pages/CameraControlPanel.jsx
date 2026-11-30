@@ -49,6 +49,8 @@ export default function CameraControlPanel({ device, apiBase, onChange, previewR
     finally { setSending(false); }
   }
   const last = active || c.history?.[0];
+  const elapsedSeconds = active ? Math.max(0, Math.floor((now - new Date(active.createdAt).getTime()) / 1000)) : 0;
+
   return <section className="camera-control" aria-label={`${device.deviceId} 雲台控制`}>
     <h3>角度調整</h3>
     {!c.supported ? <p>等待工程師燒錄雲台控制版韌體。現有定時拍照可繼續使用。</p> : <>
@@ -74,6 +76,9 @@ export default function CameraControlPanel({ device, apiBase, onChange, previewR
       {c.mode === 'control' && !active && !previewReady && <p role="status">等待本次控制照片載入；照片顯示後才開放方向鍵。若載入失敗，可重新整理或重新拍照。</p>}
       <p>左右：步進馬達；上下：伺服馬達。位置為控制器估計值，沒有實際角度回授。5 分鐘未操作會自動退出，網路傳輸可能延遲退出。</p>
       {last && <div className="camera-control-operation" role="status">操作 #{last.id} · {kinds[last.kind]} {directions[last.direction] || ''}<br />{statuses[last.status] || last.status}{last.kind === 'exit' && last.status === 'completed' ? '（已關閉輸出）' : ''}</div>}
+      {active && <p role="status">已等待 {elapsedSeconds} 秒。{active.status === 'queued'
+        ? '指令尚未送達裝置；裝置可能正在傳送定時照片。'
+        : '裝置已領取指令，正在等待結果與新照片；目前尚無馬達完成回報。'}{elapsedSeconds >= 30 && ' 等待偏久，請保留目前操作，勿重複送出。'}</p>}
       {active?.status === 'claimed' && <p>尚未收到結果時不會自動重送移動。若長時間無回報，請現場檢查；退出按鈕不是即時急停。</p>}
       {message && <p role="status">{message}</p>}
       {pending.current && !sending && <button onClick={() => send(null, null, true)}>確認原指令結果（不新增移動）</button>}

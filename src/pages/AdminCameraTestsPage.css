@@ -1,0 +1,45 @@
+.camera-tests-page { min-height: 100vh; background: #f4f7f5; color: #20372d; padding: 32px 20px 64px; }
+.camera-tests-shell { max-width: 1200px; margin: auto; }
+.camera-tests-back { display: inline-flex; align-items: center; gap: 8px; color: #526e60; text-decoration: none; font-size: 14px; }
+.camera-tests-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 32px 0 24px; }
+.camera-test-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: .14em; color: #688275; }
+.camera-tests-header h1 { margin: 8px 0; font-size: 32px; font-weight: 750; }
+.camera-tests-header p { color: #64766d; margin: 0; }
+.camera-tests-environment, .camera-test-badge { background: #e9efdc; color: #596a27; padding: 8px 12px; border-radius: 7px; font-size: 12px; white-space: nowrap; }
+.camera-tests-notice { border: 1px solid #d7e4da; background: #eaf2ec; border-radius: 10px; padding: 15px 18px; color: #426650; font-size: 14px; line-height: 1.7; }
+.camera-tests-toolbar, .camera-tests-toolbar > div { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.camera-tests-toolbar { margin: 24px 0 18px; color: #6a7d73; font-size: 12px; flex-wrap: wrap; }
+.camera-tests-toolbar label { display: flex; align-items: center; gap: 7px; }
+.camera-tests-toolbar button { display: flex; align-items: center; gap: 7px; border: 1px solid #cbd9d0; border-radius: 8px; padding: 9px 12px; background: white; color: #375a45; }
+.camera-tests-toolbar button:disabled { opacity: .6; }
+.camera-tests-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.camera-test-card { background: white; border: 1px solid #dce5df; border-radius: 14px; overflow: hidden; }
+.camera-test-card > header { padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.camera-test-card h2 { font-size: 18px; margin: 6px 0 0; overflow-wrap: anywhere; }
+.camera-test-photo { aspect-ratio: 4 / 3; background: #17241e; display: grid; place-items: center; }
+.camera-test-photo > a { display: flex; width: 100%; height: 100%; min-height: 0; }
+.camera-test-photo img { width: 100%; height: 100%; object-fit: contain; }
+.camera-test-placeholder { text-align: center; color: #a9beb1; padding: 24px; }
+.camera-test-placeholder p { margin-top: 12px; }
+.camera-test-image-caption { padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 5px 16px; justify-content: space-between; color: #6d7e73; font-size: 11px; }
+.camera-test-history { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; padding: 0 18px 16px; }
+.camera-test-history button { position: relative; border: 2px solid transparent; border-radius: 6px; padding: 0; background: #e6ece8; overflow: hidden; aspect-ratio: 4 / 3; }
+.camera-test-history button[aria-pressed="true"] { border-color: #397856; }
+.camera-test-history img { width: 100%; height: 100%; object-fit: cover; }
+.camera-test-history span { position: absolute; bottom: 0; right: 0; background: #17241edb; color: white; font-size: 9px; padding: 1px 4px; }
+.camera-test-stats { display: grid; grid-template-columns: 1fr auto; gap: 12px; border-top: 1px solid #edf1ee; padding: 17px 20px; margin: 0; }
+.camera-test-stats dt { font-size: 11px; color: #7a8b81; font-weight: 400; margin-bottom: 5px; }
+.camera-test-stats dd { font-size: 13px; margin: 0; font-variant-numeric: tabular-nums; }
+.camera-test-settings { border-top: 1px solid #edf1ee; padding: 18px 20px; }
+.camera-test-settings label { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; gap: 16px; }
+.camera-test-settings select { border: 1px solid #cbd9d0; background: white; padding: 7px 12px; border-radius: 7px; color: #294b38; }
+.camera-test-settings p { font-size: 12px; color: #7a8b81; line-height: 1.7; margin: 12px 0; }
+.camera-test-settings .camera-test-save-message { color: #365f47; }
+.camera-test-capabilities { display: flex; flex-wrap: wrap; gap: 8px; }
+.camera-test-capabilities span { font-size: 10px; padding: 4px 7px; border-radius: 5px; background: #f0f4f1; color: #6b7e72; }
+.camera-tests-empty { text-align: center; padding: 80px 20px; background: white; border: 1px dashed #c8d9cd; border-radius: 12px; color: #7b9182; }
+.camera-tests-empty h2 { font-size: 20px; color: #456751; margin: 18px 0 12px; }
+.camera-tests-empty p, .camera-tests-footnote { font-size: 13px; color: #7a8b81; line-height: 1.7; }
+.camera-tests-footnote { margin-top: 24px; }
+.camera-tests-error { background: #fff1e8; color: #955624; border: 1px solid #edd6c5; padding: 14px 18px; margin-bottom: 20px; border-radius: 9px; }
+@media (max-width: 760px) { .camera-tests-page { padding: 22px 14px 44px; } .camera-tests-grid { grid-template-columns: 1fr; } .camera-tests-header { align-items: flex-start; flex-direction: column; gap: 12px; } .camera-tests-header h1 { font-size: 27px; } .camera-tests-toolbar > div { flex-wrap: wrap; } }

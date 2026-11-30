@@ -27,6 +27,7 @@ import AdminDevicesPage from "./pages/AdminDevicesPage/AdminDevicesPage";
 import AdminLinkagePage from "./pages/AdminLinkagePage";
 import AdminLotAdsPage from "./pages/AdminLotAdsPage";
 import AdminWorkerStatusPage from "./pages/AdminWorkerStatusPage";
+import AdminCameraTestsPage from "./pages/AdminCameraTestsPage";
 import AdminAnalyticsPage from "./pages/AdminAnalyticsPage";
 import AiCoverageCard from "./components/AiCoverageCard";
 
@@ -54,6 +55,12 @@ function AdminMenuPage({ apiBase }) {
       description: "查看手機設備、拍攝狀態、AI 辨識空位與拍照秒數設定。",
       href: "?admin=devices",
       badge: "Devices",
+    },
+    {
+      title: "Arduino 裝置管理",
+      description: "獨立管理自製攝影機的測試照片與拍攝設定。",
+      href: "?admin=camera-tests",
+      badge: "Hardware Lab",
     },
     {
       title: "停車場設備連結",
@@ -592,6 +599,7 @@ export default function App() {
   const showWorkers = adminRoute === "workers" || searchParams.get("workers") === "1";
   const showAccounts = adminRoute === "accounts";
   const showAnalytics = adminRoute === "analytics";
+  const showCameraTests = adminRoute === "camera-tests";
   const useModernUi = searchParams.get("uiPreview") !== "plain";
 
   let page = null;
@@ -612,6 +620,7 @@ export default function App() {
   else if (showAdsManage) page = <AdminLotAdsPage apiBase={import.meta.env.DEV ? apiBase : ""} />;
   else if (showWorkers) page = <AdminWorkerStatusPage apiBase={import.meta.env.DEV ? apiBase : ""} />;
   else if (showAnalytics) page = <AdminAnalyticsPage apiBase={import.meta.env.DEV ? apiBase : ""} />;
+  else if (showCameraTests) page = <AdminCameraTestsPage apiBase={import.meta.env.DEV ? apiBase : ""} />;
   else if (showAdminMenu) page = <AdminMenuPage apiBase={import.meta.env.DEV ? apiBase : ""} />;
   else if (searchParams.get("profile") === "1") page = <UserProfilePage apiBase={apiBase} />;
   else page = (
@@ -851,7 +860,7 @@ export default function App() {
 
   return (
     <>
-      {showAccounts || showAdminMenu || showAdminLots || showDevices || showLinkage || showAdsManage || showWorkers || showAnalytics ? <AdminAccess apiBase={apiBase}>{page}</AdminAccess> : page}
+      {showAccounts || showAdminMenu || showAdminLots || showDevices || showLinkage || showAdsManage || showWorkers || showAnalytics || showCameraTests ? <AdminAccess apiBase={apiBase}>{page}</AdminAccess> : page}
       <Toaster position="top-center" toastOptions={{ duration: 2000 }} />
     </>
   );
